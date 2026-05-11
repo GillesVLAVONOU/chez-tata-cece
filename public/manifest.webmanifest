@@ -1,0 +1,59 @@
+{
+  "name": "Chez Tata CeCe",
+  "short_name": "Tata CeCe",
+  "description": "Application de commande et administration du restaurant Chez Tata CeCe.",
+  "start_url": "../accueil",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff5e6",
+  "theme_color": "#ff7a00",
+  "shortcuts": [
+    {
+      "name": "Administration",
+      "short_name": "Admin",
+      "description": "Ouvrir l'espace administrateur",
+      "url": "../admin/login",
+      "icons": [
+        {
+          "src": "assets/images/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Commandes",
+      "short_name": "Commandes",
+      "description": "Voir les commandes clients",
+      "url": "../admin/commandes",
+      "icons": [
+        {
+          "src": "assets/images/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "assets/images/logo-plate.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

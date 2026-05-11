@@ -1,0 +1,29 @@
+Options -Indexes
+RewriteEngine On
+
+# Force HTTPS, including behind common shared-hosting proxies.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Protect sensitive project files and folders.
+<FilesMatch "^(\.env|\.htaccess|composer\.(json|lock)|README\.md)$">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^(app|database|routes)(/|$) - [F,L]
+
+# Security headers. Some hosts ignore Header if mod_headers is unavailable.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Front controller for clean MVC URLs.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
